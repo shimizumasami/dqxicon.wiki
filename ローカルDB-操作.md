@@ -21,6 +21,28 @@ dynamodb.listTables(params, function(err, data) {
 })
 ```
 
+### テーブル全件表示
+```
+var params = {
+  ExpressionAttributeNames: {
+   "#AT": "AlbumTitle", 
+   "#ST": "SongTitle"
+  }, 
+  ExpressionAttributeValues: {
+   ":a": {
+     S: "No One You Know"
+    }
+  }, 
+  FilterExpression: "Artist = :a", 
+  ProjectionExpression: "#ST, #AT", 
+  TableName: "Music"
+ };
+dynamodb.scan(params, function(err, data) {
+  if (err) console.log(err, err.stack);
+  else console.log(data);
+});
+```
+
 ### テーブル削除
 ```
 var params = {
